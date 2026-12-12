@@ -11,7 +11,7 @@
 | `sdk\emulator\` | 模拟器本体，用新包里的覆盖。覆盖不会删掉新版拿掉的文件；想顺便清掉，解压前先删掉旧的这个文件夹（见步骤 3） |
 | `ModAVD.exe`（管理器） | 用新包里的覆盖 |
 | `tools\`：`modavd.exe`（命令行）、`modavd-bridge.ps1`（arm64 执行桥的安装 / 卸载 / 检查） | 用新包里的覆盖。旧的 `tools\` 里如有 `fetch-components.ps1`、`collect-info.ps1`、`report-config.ps1`（旧包留下的），用 `modavd update` 升级会自动删掉，手动覆盖时会留着，不碍事，可以自己删 |
-| `components\`：`de.jrpie.android.launcher_57.apk`（µLauncher）、`modavd-ime.apk`（宿主输入法）、`installerx-revived.apk`（系统安装器，见 [arm64 执行桥](./apps#installerx)） | 用新包里的覆盖 |
+| `components\`：`com.modavd.applist_2.apk`（应用列表桌面）、`modavd-ime.apk`（宿主输入法）、`installerx-revived.apk`（系统安装器，见 [arm64 执行桥](./apps#installerx)） | 用新包里的覆盖 |
 | `LICENSES\`、`modavd-manifest.json` | 用新包里的覆盖 |
 | `说明.txt`（旧包根里如有，是旧包留下的） | 新包里没有，用法看管理器和本站。用 `modavd update` 升级会自动删掉，手动覆盖时会留着，可以自己删 |
 | `补全组件.bat`、`收集问题信息.bat`、`复制配置信息.bat`（旧包根里如有，是旧包留下的） | 新包里没有，三件事在管理器和命令行里做（见[安装](./install)和[反馈问题](./feedback)）。用 `modavd update` 升级会自动删掉这三个文件，手动覆盖时会留着，不碍事，可以自己删 |
@@ -27,6 +27,10 @@
 4. 把新包整个解压到旧的根目录，遇到同名文件一律替换。右键「全部解压缩」默认会新建一个和压缩包同名的文件夹，要把目标改成旧的根目录；用 7-Zip 时也是选旧的根目录作目标，不要用「解压到 <包名>\」。覆盖时提示文件被占用，是模拟器的附属进程还没退出，再等一会儿重试。
 5. 打开 `sdk\emulator\source.properties`，确认 `Pkg.BuildId` 是新版本号（例如 `0.44.0`）。
 6. 不用重新下载组件，AUTO-MAS 里也不用重新添加，照常开机即可。
+
+## 升级后的桌面 {#home-screen}
+
+旧实例关机再开机时，如果管理器记录的桌面和安卓的默认主页仍是同一个 µLauncher 或 Pixel 桌面，管理器会切换到[应用列表桌面](./install#home-screen)。自己换过默认主页的实例会保留原来的选择。接管已经开着的实例时不会切换。
 
 ## 从内测包升级
 

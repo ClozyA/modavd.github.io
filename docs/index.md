@@ -19,6 +19,8 @@ hero:
 features:
   - title: 开源免费，没有广告
     details: 代码都在 GitHub 上，不收费，也不弹广告。
+    link: https://github.com/ModAVD/ModAVD
+    linkText: 在 GitHub 上查看
   - title: 无窗口运行
     details: 用命令行或 AUTO-MAS 开机可以不开窗口，适合挂脚本；要看画面就在管理器里带窗口开。
     link: /guide/manager
@@ -41,13 +43,19 @@ features:
 
 ## 界面截图 {#screenshots}
 
-<div style="display: flex; flex-wrap: wrap; gap: 24px">
-  <figure style="flex: 1 1 16rem; min-width: 0">
-    <img src="/images/home/manager-settings.png" alt="管理器的实例设置选项" width="400" height="603" loading="lazy">
-    <figcaption>实例设置：名称、内存、CPU、帧率、分辨率、DPI 和方向。</figcaption>
+<div class="modavd-screens">
+  <figure>
+    <a href="/images/home/launcher-landscape.png"><img src="/images/home/launcher-landscape.png" alt="横屏的 ModAVD 桌面，山景上方一排应用图标" width="1920" height="1080" loading="lazy"></a>
+    <figcaption>开机就能看到应用，点图标即可打开。</figcaption>
   </figure>
-  <figure style="flex: 2 1 28rem; min-width: 0">
-    <img src="/images/home/instance-window.png" alt="打开安卓系统设置的 ModAVD 窗口" width="1280" height="756" loading="lazy">
-    <figcaption>模拟器窗口：标题栏上有截图、旋转、最大化和音量按钮。</figcaption>
+  <figure>
+    <a href="/images/home/launcher-portrait.png"><img src="/images/home/launcher-portrait.png" alt="竖屏的 ModAVD 桌面" width="1080" height="1920" loading="lazy"></a>
+    <figcaption>点标题栏的旋转按钮切换横竖屏。</figcaption>
+  </figure>
+  <figure>
+    <a href="/images/home/manager-settings.png"><img src="/images/home/manager-settings.png" alt="管理器中的实例设置" width="400" height="603" loading="lazy"></a>
+    <figcaption>每台实例都能单独设置分辨率、DPI 和方向。</figcaption>
   </figure>
 </div>
+
+[了解应用列表和桌面背景](/guide/install#home-screen)
