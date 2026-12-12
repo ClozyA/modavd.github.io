@@ -46,15 +46,15 @@ features:
 <div class="modavd-screens">
   <figure>
     <a href="/images/home/launcher-landscape.png"><img src="/images/home/launcher-landscape.png" alt="ModAVD in landscape with a row of apps above a mountain sunset" width="1920" height="1080" loading="lazy"></a>
-    <figcaption>Click an app icon to open it straight from the home screen.</figcaption>
+    <figcaption>Home screen (landscape)</figcaption>
   </figure>
   <figure>
     <a href="/images/home/launcher-portrait.png"><img src="/images/home/launcher-portrait.png" alt="The ModAVD home screen in portrait" width="1080" height="1920" loading="lazy"></a>
-    <figcaption>Use Rotate in the title bar to switch orientation.</figcaption>
+    <figcaption>Home screen (portrait)</figcaption>
   </figure>
   <figure>
     <a href="/images/home/manager-settings.png"><img src="/images/home/manager-settings.png" alt="Instance settings in the manager" width="400" height="603" loading="lazy"></a>
-    <figcaption>Set the resolution, DPI and orientation for each instance.</figcaption>
+    <figcaption>Instance settings</figcaption>
   </figure>
 </div>
 

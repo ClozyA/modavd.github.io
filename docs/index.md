@@ -46,15 +46,15 @@ features:
 <div class="modavd-screens">
   <figure>
     <a href="/images/home/launcher-landscape.png"><img src="/images/home/launcher-landscape.png" alt="横屏的 ModAVD 桌面，山景上方一排应用图标" width="1920" height="1080" loading="lazy"></a>
-    <figcaption>开机就能看到应用，点图标即可打开。</figcaption>
+    <figcaption>应用列表桌面（横屏）</figcaption>
   </figure>
   <figure>
     <a href="/images/home/launcher-portrait.png"><img src="/images/home/launcher-portrait.png" alt="竖屏的 ModAVD 桌面" width="1080" height="1920" loading="lazy"></a>
-    <figcaption>点标题栏的旋转按钮切换横竖屏。</figcaption>
+    <figcaption>应用列表桌面（竖屏）</figcaption>
   </figure>
   <figure>
     <a href="/images/home/manager-settings.png"><img src="/images/home/manager-settings.png" alt="管理器中的实例设置" width="400" height="603" loading="lazy"></a>
-    <figcaption>每台实例都能单独设置分辨率、DPI 和方向。</figcaption>
+    <figcaption>管理器 · 实例设置</figcaption>
   </figure>
 </div>
 
