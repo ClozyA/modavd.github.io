@@ -19,6 +19,8 @@ hero:
 features:
   - title: Open source and ad-free
     details: The code is on GitHub. It's free and shows no ads.
+    link: https://github.com/ModAVD/ModAVD
+    linkText: View on GitHub
   - title: Run headless
     details: You can boot without a window from the command line or AUTO-MAS, which suits running scripts; to see the screen, start with a window from the manager.
     link: /en/guide/manager
@@ -41,13 +43,19 @@ features:
 
 ## Screenshots {#screenshots}
 
-<div style="display: flex; flex-wrap: wrap; gap: 24px">
-  <figure style="flex: 1 1 16rem; min-width: 0">
-    <img src="/images/home/manager-settings.png" alt="Instance settings in the manager" width="400" height="603" loading="lazy">
-    <figcaption>Instance settings: name, memory, CPU, frame rate, resolution, DPI, and orientation.</figcaption>
+<div class="modavd-screens">
+  <figure>
+    <a href="/images/home/launcher-landscape.png"><img src="/images/home/launcher-landscape.png" alt="ModAVD in landscape with a row of apps above a mountain sunset" width="1920" height="1080" loading="lazy"></a>
+    <figcaption>Home screen (landscape)</figcaption>
   </figure>
-  <figure style="flex: 2 1 28rem; min-width: 0">
-    <img src="/images/home/instance-window.png" alt="ModAVD window showing Android Settings" width="1280" height="756" loading="lazy">
-    <figcaption>Emulator window: the title bar has buttons for screenshots, rotation, maximizing, and volume.</figcaption>
+  <figure>
+    <a href="/images/home/launcher-portrait.png"><img src="/images/home/launcher-portrait.png" alt="The ModAVD home screen in portrait" width="1080" height="1920" loading="lazy"></a>
+    <figcaption>Home screen (portrait)</figcaption>
+  </figure>
+  <figure>
+    <a href="/images/home/manager-settings.png"><img src="/images/home/manager-settings.png" alt="Instance settings in the manager" width="400" height="603" loading="lazy"></a>
+    <figcaption>Instance settings</figcaption>
   </figure>
 </div>
+
+[Explore the app grid and change the background](/en/guide/install#home-screen)

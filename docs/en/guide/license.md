@@ -11,7 +11,7 @@ The documents on this site are also published under the Apache License 2.0.
 
 ## ModAVD's own programs
 
-From 0.36.0 all of them are under the GNU Affero General Public License version 3 or later (AGPL-3.0-or-later):
+From 0.36.0, the programs in this table are under the GNU Affero General Public License version 3 or later (AGPL-3.0-or-later):
 
 | Program | Source |
 |---|---|
@@ -21,6 +21,8 @@ From 0.36.0 all of them are under the GNU Affero General Public License version 
 | The host IME `components\modavd-ime.apk` | [ModAVD/ModAVDHostIME](https://github.com/ModAVD/ModAVDHostIME) |
 
 If you distribute these programs (modified or not), or put a modified version online for others to use, you must provide the corresponding source under the same license. Other programs that only call the local interface of `modavd.exe`, the MCP server or the manager are not affected.
+
+The home screen app `components\com.modavd.applist_<version code>.apk` uses the MIT license. See [ModAVDLauncher](https://github.com/ModAVD/ModAVDLauncher) for the source and license. A copy of the license is included in `LICENSES\app-list-LICENSE.txt`.
 
 ## Patches
 

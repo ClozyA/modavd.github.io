@@ -30,9 +30,11 @@ The extracted folder contains:
 | `sdk\emulator\` | The emulator itself; `resources\modavd\` holds the arm64 execution bridge |
 | `ModAVD.exe` | The manager. Fetching the components, exporting logs and copying the configuration info are done here too |
 | `tools\` | The CLI `modavd.exe`, and `modavd-bridge.ps1` for installing the bridge |
-| `components\` | The package of ModAVDLauncher, the app-list home screen; the host IME `modavd-ime.apk`; the system installer `installerx-revived.apk` |
+| `components\` | The home screen app `com.modavd.applist_<version code>.apk`; the host IME `modavd-ime.apk`; the system installer `installerx-revived.apk` |
 | `LICENSES\` | Licenses and third-party component notices |
 | `modavd-manifest.json` | The size and SHA-256 of every file in the package |
+
+`<version code>` in the home screen app's file name is its version code and changes with each new version; for example, the 0.51.1 package has `com.modavd.applist_3.apk`.
 
 ## 2. Fetch the Google components
 
@@ -79,12 +81,21 @@ Double-click `ModAVD.exe` in the extracted folder and click **Create instance**.
 
 ## 5. First use
 
-To play a game, install it and sign in from the emulator window first:
+### Home screen and app grid {#home-screen}
 
-1. Find Chrome on the Android home screen (the home screen is itself the app list, sorted by name) and use it to download the game's Android installer from its official website and install it. If Android prompts you to allow Chrome to install apps, follow the prompt.
-2. Open the game, sign in and download the first-run resources. When you are done, shut down the instance in the manager or AUTO-MAS.
+From 0.50.0, the package comes with the app grid home screen (ModAVDLauncher). When the instance starts, it shows your apps in alphabetical order. Click an icon to open the app. The grid updates as you install or remove apps.
 
-To go back to the home screen, use the ○ button on the window's side toolbar. Swiping up from the bottom edge of the screen does not take you home.
+- Click **○** in the emulator title bar to return home. Click it again to scroll to the top of the grid.
+- Press and hold an empty area of the home screen to open **Home screen background**. Choose **Change wallpaper…** and set a **home screen** wallpaper in Android. Changing just the lock screen leaves the home screen unchanged.
+- Choose **Show current wallpaper** to use an existing Android wallpaper. To bring back the sunset, press and hold an empty area again and choose **Restore mountain backdrop**. Android keeps your wallpaper.
+- Pressing and holding an app icon opens the app menu (app shortcuts, app info and uninstall), not the wallpaper menu. In 0.50.0 (home screen 1.1.0), pressing and holding an empty area or any icon opened **Home screen background**; from 0.50.1 (1.2.0), pressing and holding an icon opens the app menu instead.
+
+![The Home screen background menu in Chinese, with options to change or show the current wallpaper](/images/home/launcher-background.png)
+
+### Install a game {#install-game}
+
+1. Open Chrome from the home screen. Download the Android installer from the game's official site and install it. If Android asks for permission, check the source of the installer before allowing Chrome to install apps.
+2. Click **○** in the title bar, open the game from the home screen, sign in and download the initial game data. When you are done, shut down the instance in the manager or AUTO-MAS.
 
 When an AUTO-MAS task starts an instance, its **静默模式** (Silent mode) setting controls whether the emulator window opens. For how to work with scripts such as MAA and M9A, follow the AUTO-MAS documentation.
 
