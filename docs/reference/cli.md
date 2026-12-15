@@ -33,10 +33,10 @@ AUTO-MAS 的两档配套见 [AUTO-MAS#1837](https://github.com/AUTO-MAS-Project/
 
 ### create
 
-新建实例，默认带 arm64 执行桥，第一次开机时装上。`--count N` 一次建 N 台；`--resume N` 重做新建失败（或被打断）那台的初始化。
+新建实例，默认带 arm64 执行桥，第一次开机时装上（只适用于经典引擎，新引擎没有执行桥）。`--count N` 一次建 N 台；`--resume N` 重做新建失败（或被打断）那台的初始化。
 
 ```
-modavd create [--index N | --count N] [--title T] [--memory 6G] [--cpu N] [--data-gb auto|N] [--fps 15|30|60] [--resolution 1080|720] [--dpi auto|N] [--orientation landscape|portrait] [--language host|preserve|语言] [--timezone host|preserve|IANA] [--no-bridge] [--timeout 1200]
+modavd create [--index N | --count N] [--title T] [--memory 6G] [--cpu N] [--data-gb auto|N] [--fps 15|30|60] [--resolution 1080|720] [--dpi auto|N] [--orientation landscape|portrait] [--language host|preserve|语言] [--timezone host|preserve|IANA] [--no-bridge] [--engine next] [--timeout 1200]
 modavd create --resume N
 ```
 
@@ -46,14 +46,15 @@ modavd create --resume N
 | `--title T` | 实例标题 |
 | `--memory 6G` | 内存，默认 6 GB |
 | `--cpu N` | 核数，默认 6 |
-| `--data-gb auto\|N` | 数据盘；`auto`（默认）自动扩盘 |
+| `--data-gb auto\|N` | 数据盘；`auto`（默认）自动扩盘，只适用于经典引擎。新引擎没有自动扩盘：不传或传 `auto` 都是固定 256 GB，要别的大小就传 `--data-gb N` |
 | `--fps 15\|30\|60` | 帧率，默认 60 |
 | `--resolution 1080\|720` | 分辨率，见[分辨率和 DPI](#resolution) |
 | `--dpi auto\|N` | DPI，见[分辨率和 DPI](#resolution) |
 | `--orientation landscape\|portrait` | 方向，见[分辨率和 DPI](#resolution) |
 | `--language host\|preserve\|语言` | 语言 |
 | `--timezone host\|preserve\|IANA` | 时区 |
-| `--no-bridge` | 这次不带 arm64 执行桥 |
+| `--no-bridge` | 这次不带 arm64 执行桥（经典引擎；新引擎本来就没有执行桥） |
+| `--engine next` | 建新引擎（预览）的实例；默认是现有类型，见[新引擎（预览）](../guide/next-engine) |
 | `--timeout 1200` | 整个过程最多等多少秒，默认 1200 |
 | `--resume N` | 重做新建失败（或被打断）那台的初始化 |
 
@@ -156,7 +157,7 @@ tools\modavd.exe proxy 3 off                                      # 关掉，地
 ```
 modavd components [status]
 modavd components source [auto|googledownloads_cn|tencent|google]
-modavd components fetch [--accept-license] [--keep-downloads]
+modavd components fetch [--accept-license] [--keep-downloads] [--engine next]
 modavd components fetch --kernelsu
 modavd components fetch --play-store
 modavd components import-ksu <文件或文件夹>… [--lkm-sha256 S]
@@ -165,13 +166,15 @@ modavd components import-playstore <文件或文件夹>…
 
 - `source` 选下载源：`auto`、`googledownloads_cn`、`tencent` 或 `google`。
 - `fetch` 先显示许可协议，输入 `y` 才下载；`--json` 时必须带 `--accept-license`。
+- `fetch --engine next` 补新引擎要的 Android 17 系统镜像，见[新引擎（预览）](../guide/next-engine)。
 - `fetch --kernelsu` 下载 [KernelSU](../guide/kernelsu) 的五个组件文件，`import-ksu` 从文件或文件夹导入；`fetch --play-store` 和 `import-playstore` 同理，对象是 [Google Play 商店](../guide/playstore)。
 
 ## 游戏导入
 
 | 命令 | 说明 |
 | --- | --- |
-| `game-sources`、`game-apps <类型> <源>`、`game-files <类型> <源> <包名> [路径]`、`import-game <类型> <源> <目标> <包名> [--data 路径] [--overwrite]` | [从 MuMu 或雷电导入游戏](../guide/apps#从-mumu-或雷电导入游戏) |
+| `game-sources`、`game-apps <类型> <源>`、`game-files <类型> <源> <包名> [路径]`、`import-game <类型> <源> <目标> <包名> [--data 路径] [--overwrite]` | 从 MuMu 或雷电导入游戏，类型是 `mumu` 或 `ldplayer`，见[应用和游戏](../guide/apps) |
+| `game-sources --target <新实例编号>`、`game-apps modavd <老实例编号> --target <新实例编号>`、`game-files modavd <老实例编号> <包名> [路径] --target <新实例编号>`、`import-game modavd <老实例编号> <新实例编号> <包名>` | 从本机老实例导入到新引擎实例，见[应用和游戏](../guide/apps#from-old-instance)。`game-sources` 不带 `--target` 不列本机老实例；`--data` 不能用，搬的是整个 `Android/data` 和 `Android/obb` |
 
 ## 电脑检查、诊断和日志
 

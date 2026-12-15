@@ -33,10 +33,10 @@ Choose the display preset in the manager’s create or instance settings form, w
 
 ### create
 
-Create an instance. It includes the arm64 execution bridge by default, installed on the first boot. `--count N` creates N instances at once; `--resume N` redoes the initialization of one whose creation failed (or was interrupted).
+Create an instance. It includes the arm64 execution bridge by default, installed on the first boot (classic engine only; the new engine has no execution bridge). `--count N` creates N instances at once; `--resume N` redoes the initialization of one whose creation failed (or was interrupted).
 
 ```
-modavd create [--index N | --count N] [--title T] [--memory 6G] [--cpu N] [--data-gb auto|N] [--fps 15|30|60] [--resolution 1080|720] [--dpi auto|N] [--orientation landscape|portrait] [--language host|preserve|language] [--timezone host|preserve|IANA] [--no-bridge] [--timeout 1200]
+modavd create [--index N | --count N] [--title T] [--memory 6G] [--cpu N] [--data-gb auto|N] [--fps 15|30|60] [--resolution 1080|720] [--dpi auto|N] [--orientation landscape|portrait] [--language host|preserve|language] [--timezone host|preserve|IANA] [--no-bridge] [--engine next] [--timeout 1200]
 modavd create --resume N
 ```
 
@@ -46,14 +46,15 @@ modavd create --resume N
 | `--title T` | Instance title |
 | `--memory 6G` | Memory, 6 GB by default |
 | `--cpu N` | Cores, 6 by default |
-| `--data-gb auto\|N` | Data disk; `auto` (the default) grows it automatically |
+| `--data-gb auto\|N` | Data disk; `auto` (the default) grows it automatically, classic engine only. The new engine has no automatic growth: leaving it out or passing `auto` both give a fixed 256 GB, so pass `--data-gb N` for another size |
 | `--fps 15\|30\|60` | Frame rate, 60 by default |
 | `--resolution 1080\|720` | Resolution, see [Resolution and DPI](#resolution) |
 | `--dpi auto\|N` | DPI, see [Resolution and DPI](#resolution) |
 | `--orientation landscape\|portrait` | Orientation, see [Resolution and DPI](#resolution) |
 | `--language host\|preserve\|language` | Language |
 | `--timezone host\|preserve\|IANA` | Time zone |
-| `--no-bridge` | No arm64 execution bridge this time |
+| `--no-bridge` | No arm64 execution bridge this time (classic engine; the new engine has none anyway) |
+| `--engine next` | Create an instance of the new engine (preview); the existing type is the default, see [New engine (preview)](../guide/next-engine) |
 | `--timeout 1200` | How many seconds the whole thing may take, 1200 by default |
 | `--resume N` | Redo the initialization of one whose creation failed (or was interrupted) |
 
@@ -156,7 +157,7 @@ Show component status, choose the download source, fetch the Google components. 
 ```
 modavd components [status]
 modavd components source [auto|googledownloads_cn|tencent|google]
-modavd components fetch [--accept-license] [--keep-downloads]
+modavd components fetch [--accept-license] [--keep-downloads] [--engine next]
 modavd components fetch --kernelsu
 modavd components fetch --play-store
 modavd components import-ksu <file or folder>… [--lkm-sha256 S]
@@ -165,13 +166,15 @@ modavd components import-playstore <file or folder>…
 
 - `source` chooses the download source: `auto`, `googledownloads_cn`, `tencent` or `google`.
 - `fetch` shows the license first and downloads only after you type `y`; with `--json` it requires `--accept-license`.
+- `fetch --engine next` fetches the Android 17 system image the new engine needs; see [New engine (preview)](../guide/next-engine).
 - `fetch --kernelsu` downloads the five component files of [KernelSU](../guide/kernelsu) and `import-ksu` imports them from a file or folder; `fetch --play-store` and `import-playstore` do the same for the [Google Play Store](../guide/playstore).
 
 ## Importing games
 
 | Command | Description |
 | --- | --- |
-| `game-sources`, `game-apps <type> <source>`, `game-files <type> <source> <package> [path]`, `import-game <type> <source> <target> <package> [--data path] [--overwrite]` | [Import games from MuMu or LDPlayer](../guide/apps#importing-games-from-mumu-or-ldplayer) |
+| `game-sources`, `game-apps <type> <source>`, `game-files <type> <source> <package> [path]`, `import-game <type> <source> <target> <package> [--data path] [--overwrite]` | Import games from MuMu or LDPlayer; the type is `mumu` or `ldplayer`; see [Apps and games](../guide/apps) |
+| `game-sources --target <new instance number>`, `game-apps modavd <old instance number> --target <new instance number>`, `game-files modavd <old instance number> <package> [path] --target <new instance number>`, `import-game modavd <old instance number> <new instance number> <package>` | Import from an existing instance on this computer into a new-engine instance; see [Apps and games](../guide/apps#from-old-instance). `game-sources` without `--target` does not list the old instances on this computer; `--data` cannot be used, because the whole `Android/data` and `Android/obb` are moved |
 
 ## Computer check, diagnostics and logs
 
