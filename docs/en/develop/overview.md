@@ -23,18 +23,18 @@ For how to take part (credit, licensing, how to submit), [Contributing to ModAVD
 
 | Component | Source and how to build it | Published artifacts |
 |---|---|---|
-| Manager and CLI | [ModAVDManager](https://github.com/ModAVD/ModAVDManager) | [Releases](https://github.com/ModAVD/ModAVDManager/releases), same version as the full package |
+| Manager and CLI | [ModAVDManager](https://github.com/ModAVD/ModAVDManager) | [Releases](https://github.com/ModAVD/ModAVDManager/releases), independently versioned |
 | Capture library and compatibility shell | [ModAVDExtras](https://github.com/ModAVD/ModAVDExtras) | [Releases](https://github.com/ModAVD/ModAVDExtras/releases) |
 | Host IME | [ModAVDHostIME](https://github.com/ModAVD/ModAVDHostIME) | [Releases](https://github.com/ModAVD/ModAVDHostIME/releases) |
 | KernelSU modules for ModAVD | [ModAVDKernelSU](https://github.com/ModAVD/ModAVDKernelSU) | [Releases](https://github.com/ModAVD/ModAVDKernelSU/releases) |
 | App-list launcher | [ModAVDLauncher](https://github.com/ModAVD/ModAVDLauncher) | [Releases](https://github.com/ModAVD/ModAVDLauncher/releases) |
 | Execution bridge and boot prefetch | [ModAVDBridge](https://github.com/ModAVD/ModAVDBridge) | [Releases](https://github.com/ModAVD/ModAVDBridge/releases) |
 
-Follow the README in the component repository for local build and test steps. The maintainer starts its release workflow from `main`; CI builds the artifacts and publishes an immutable GitHub Release. Release CI signs the official IME and launcher APKs. The full-package workflow assembles published artifacts rather than rebuilding the components. The manager must already be published at the same version as the package.
+Follow the README in the component repository for local build and test steps. The maintainer tags a component commit that is already on `main`. CI builds the artifacts and publishes an immutable GitHub Release. Release CI signs the official IME and launcher APKs. The full-package workflow assembles published artifacts rather than rebuilding the components. The independent manager uses its own stable tag: Windows x64 is required; check each release's assets for macOS ARM64 and Linux x64. Historical manager releases through 0.55.0 kept the package version.
 
 Third-party mirrors are separate from builds maintained by ModAVD: [ModAVDInstallerX](https://github.com/ModAVD/ModAVDInstallerX/releases) keeps the upstream tag, and [ModAVDKernelSU](https://github.com/ModAVD/ModAVDKernelSU/releases) uses `upstream-v` tags for original upstream KernelSU files.
 
-The [ModAVD package release workflow](https://github.com/ModAVD/ModAVD/blob/main/RELEASING.en.md) resolves the latest eligible release for each component at the start of the run. To hold a component back, set an explicit tag in the component configuration. The chain records the selected versions, reuses the same selection when it resumes and assembles the package, and writes the record to `release/<version>.components.json` in the release commit. When components change, the announcement ends with **Component updates**, listing what changed and each affected component's old and new versions.
+The [ModAVD package release workflow](https://github.com/ModAVD/ModAVD/blob/main/RELEASING.en.md) resolves the latest eligible release for each component at the start of the run. To hold a component back, set an explicit tag in the component configuration. The chain records the selected versions, reuses the same selection when it resumes and assembles the package, and publishes the record with the release. On the release-PR path it is also stored in `release/<version>.components.json`. When components change, the announcement ends with **Component updates**, listing what changed and each affected component's old and new versions.
 
 ## Requirements for all areas
 
