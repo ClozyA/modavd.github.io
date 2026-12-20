@@ -9,6 +9,8 @@ ModAVD 由四部分组成：
 
 这一页讲它们怎么连在一起；每一块的细节见本组其他几页。
 
+这一页的图和进程说明画的是 Windows 上的经典引擎（Android 14 实例）。新引擎（Android 17）和 Linux、macOS 各用什么，见[各平台的引擎和客体](./platforms)。
+
 ```mermaid
 flowchart TD
   subgraph users["用的人和工具"]

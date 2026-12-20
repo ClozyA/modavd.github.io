@@ -9,6 +9,8 @@ ModAVD consists of four parts:
 
 This page explains how they connect; the details of each part are on the other pages of this group.
 
+The diagrams and process notes on this page show the classic engine on Windows (Android 14 instances). For the new engine (Android 17) and what Linux and macOS use, see [Engine and guest on each platform](./platforms).
+
 ```mermaid
 flowchart TD
   subgraph users["People and tools"]
