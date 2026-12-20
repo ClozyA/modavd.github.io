@@ -59,3 +59,17 @@ The diagram below switches between platforms. Solid boxes are built or patched b
 | Package update | Yes | No | Code is there, no package to update yet |
 
 For who does what on each platform, see [ModAVD/ModAVD#27](https://github.com/ModAVD/ModAVD/issues/27).
+
+## Where the architecture is heading {#target}
+
+The three platforms are meant to converge on one set of parts: a shared manager; Windows and Linux on the same self-built engine sources and patches, built once per platform; fishtank as the window everywhere; and an unmodified Android 17 Play image as the guest, with everything extra mounted by the KernelSU module at boot.
+
+<TargetArch lang="en" />
+
+- **Linux moves to the self-built new engine**, from the same sources and patches as Windows, and stops using the official SDK package. The official next-generation preview package is not used because it would lack the patches for the capture shared memory, for staying offline, and the rest.
+- **Linux needs KernelSU first**: the translator, the execution bridge and the boot-time setup that needs root all go through the module.
+- **The translator does not need its own image.** Which translator is used is only decided before app processes start, so the KernelSU module can mount a different translator onto the Play image. Whether to switch to Digitalis is decided after testing on real instances.
+- **Window**: on Windows `fishtank.exe` becomes a standalone package that no longer borrows libraries from the classic engine's directory; the Linux window joins the same patch series and is built per platform.
+- **Classic engine**: from 1.0 the Windows package no longer carries it; an installed copy is kept on update, and old instances still start.
+- **Releases and builds**: each platform publishes its own releases in the main repository, told apart by tag prefix; the engine, the window and packaging all move to GitHub builds, and only device tests stay local.
+- **macOS**: the engine, the window and the guest image are undecided.
