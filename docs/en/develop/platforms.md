@@ -28,7 +28,7 @@ The diagram below switches between platforms. Solid boxes are built or patched b
 ## Linux x64 (experimental) {#linux}
 
 - **Status**: supported on the manager's `main` ([ModAVDManager#551](https://github.com/ModAVD/ModAVDManager/pull/551)); there is no package and nothing has been released. You build the manager and prepare the SDK yourself.
-- **The engine is the official one**: the manager calls `emulator` from the official SDK (37.3.10 is required at the moment), with no ModAVD patches. Virtualization is KVM, and the window is the emulator's own. The manager also records these instances as `next`, meaning the Android 17 kind of instance; it is not the same program as the engine ModAVD builds for Windows.
+- **The engine is the official one**: the manager calls `emulator` from the official SDK (37.3.10 is required at the moment), with no ModAVD patches. Virtualization is KVM, and the window is the emulator's own. The manager also records these instances as `next`, meaning the Android 17 kind of instance; it is not the same program as the engine ModAVD builds for Windows: the QEMU in this package is the classic engine's 2.12 branch, not the QEMU 11 used on Windows.
 - **Guest**: the same Google Play Android 17 image as on Windows, used as it comes. There is no KernelSU, no execution bridge and no guest library patches, and no cloning or offline disk tools either.
 - **Being tried**: an Android 17 AOSP image with the Digitalis translator integrated ([ModAVDManager#554](https://github.com/ModAVD/ModAVDManager/pull/554), draft); a standalone window with key mapping ([ModAVD-FlutterUI#7](https://github.com/ModAVD/ModAVD-FlutterUI/pull/7)).
 
@@ -44,7 +44,7 @@ The diagram below switches between platforms. Solid boxes are built or patched b
 | | Windows x64 | Linux x64 | macOS (Apple Silicon) |
 |---|---|---|---|
 | Status | Released | Experimental, no package | No package released |
-| Engine | Built by ModAVD: goldfish, QEMU 11, gfxstream, patched | The official SDK emulator, as it comes | Classic engine, built by ModAVD or official |
+| Engine | Built by ModAVD: goldfish, QEMU 11, gfxstream, patched | The official SDK emulator (classic engine, QEMU 2.12), as it comes | Classic engine, built by ModAVD or official |
 | Virtualization | WHPX | KVM | Hypervisor.framework |
 | Window | Separate `fishtank.exe` | The emulator's own | The emulator's own |
 | Guest image | Android 17, Google Play, x86_64 | Same as Windows | Android 15, Google APIs, arm64-v8a |

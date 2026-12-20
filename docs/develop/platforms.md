@@ -28,7 +28,7 @@ Windows 上经典引擎（Android 14 实例）的进程和组件细节见[整体
 ## Linux x64（实验性） {#linux}
 
 - **状态**：管理器的 `main` 已经支持（[ModAVDManager#551](https://github.com/ModAVD/ModAVDManager/pull/551)），还没有整包，也没发过版。要自己编管理器，自己准备 SDK。
-- **引擎是官方的**：直接调用官方 SDK 里的 `emulator`（现在要求 37.3.10），没有 ModAVD 的补丁。虚拟化用 KVM，窗口是模拟器自带的。管理器把这类实例也记作 `next`，意思是 Android 17 这一类实例；它和 Windows 上自编的引擎不是同一套程序。
+- **引擎是官方的**：直接调用官方 SDK 里的 `emulator`（现在要求 37.3.10），没有 ModAVD 的补丁。虚拟化用 KVM，窗口是模拟器自带的。管理器把这类实例也记作 `next`，意思是 Android 17 这一类实例；它和 Windows 上自编的引擎不是同一套程序：这个包里的 QEMU 是经典引擎那条 2.12 分支，不是 Windows 上用的 QEMU 11。
 - **客体**：和 Windows 用同一份 Google Play 版 Android 17 镜像，原样使用。没有 KernelSU、执行桥和客体库补丁，也没有克隆和离线磁盘工具。
 - **在试的**：换用自己集成 Digitalis 转译器的 Android 17 AOSP 镜像（[ModAVDManager#554](https://github.com/ModAVD/ModAVDManager/pull/554)，草稿）；独立窗口和按键映射（[ModAVD-FlutterUI#7](https://github.com/ModAVD/ModAVD-FlutterUI/pull/7)）。
 
@@ -44,7 +44,7 @@ Windows 上经典引擎（Android 14 实例）的进程和组件细节见[整体
 | | Windows x64 | Linux x64 | macOS（Apple Silicon） |
 |---|---|---|---|
 | 状态 | 正式发布 | 实验性，没有整包 | 没发过包 |
-| 引擎 | 自编：goldfish、QEMU 11、gfxstream，带补丁 | 官方 SDK 的模拟器，原样 | 经典引擎，自编或官方 |
+| 引擎 | 自编：goldfish、QEMU 11、gfxstream，带补丁 | 官方 SDK 的模拟器（经典引擎，QEMU 2.12），原样 | 经典引擎，自编或官方 |
 | 虚拟化 | WHPX | KVM | Hypervisor.framework |
 | 窗口 | 单独的 `fishtank.exe` | 模拟器自带 | 模拟器自带 |
 | 客体镜像 | Android 17，Google Play，x86_64 | 同 Windows | Android 15，Google APIs，arm64-v8a |
