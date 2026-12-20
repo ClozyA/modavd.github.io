@@ -30,13 +30,19 @@ The diagram below switches between platforms. Solid boxes are built or patched b
 - **Status**: supported on the manager's `main` ([ModAVDManager#551](https://github.com/ModAVD/ModAVDManager/pull/551)); there is no package and nothing has been released. You build the manager and prepare the SDK yourself.
 - **The engine is the official one**: the manager calls `emulator` from the official SDK (37.3.10 is required at the moment), with no ModAVD patches. Virtualization is KVM, and the window is the emulator's own. The manager also records these instances as `next`, meaning the Android 17 kind of instance; it is not the same program as the engine ModAVD builds for Windows: the QEMU in this package is the classic engine's 2.12 branch, not the QEMU 11 used on Windows.
 - **Guest**: the same Google Play Android 17 image as on Windows, used as it comes. There is no KernelSU, no execution bridge and no guest library patches, and no cloning or offline disk tools either.
-- **Being tried**: an Android 17 AOSP image with the Digitalis translator integrated ([ModAVDManager#554](https://github.com/ModAVD/ModAVDManager/pull/554), draft); a standalone window with key mapping ([ModAVD-FlutterUI#7](https://github.com/ModAVD/ModAVD-FlutterUI/pull/7)).
+- **Being tried**: an Android 17 AOSP image with the Digitalis translator integrated ([ModAVDManager#554](https://github.com/ModAVD/ModAVDManager/pull/554), draft); a standalone window with key mapping ([ModAVD-FlutterUI#7](https://github.com/ModAVD/ModAVD-FlutterUI/pull/7)). The translator may move over as a whole later; Linux is where it is tried first.
 
 ## macOS (Apple Silicon) {#macos}
 
-- **Status**: supported by the manager; the packaging tools are in `ports/macos` in the ModAVD repository; no package has been released.
-- **The engine is the classic one**: the engine the AOSP emulator has used so far. It can be a core built with ModAVD's patches, or the unmodified official emulator for validation. The window is the emulator's own.
-- **Guest**: the Android 15 (API 35) Google APIs image, arm64-v8a. Host and guest are both ARM64, so ARM64 apps run directly, without a translator.
+- **Status**: supported by the manager, and an instance has been started on a real machine with the official emulator; the packaging tools are in `ports/macos` in the ModAVD repository. No package has been released.
+- **The engine is the classic one**: what runs today is the unmodified official emulator; a core built with ModAVD's patches is still in progress. The window is the emulator's own.
+- **Signing**: no Apple Developer ID and no notarization. The programs in the package are ad-hoc signed, QEMU carries the entitlement for Hypervisor.framework, and users allow it themselves on first launch ([ModAVD#30](https://github.com/ModAVD/ModAVD/issues/30)).
+- **Guest**: the Android 15 (API 35) Google APIs image, arm64-v8a. Host and guest are both ARM64, so ARM64 apps run directly, without a translator, and the execution bridge is not needed.
+- **In progress** (all still drafts):
+  - a build receipt for the self-built core, so that assembling and verifying a package can check which core it is ([ModAVD#545](https://github.com/ModAVD/ModAVD/pull/545));
+  - installing the manager and the core separately: the SDK and instance data stay in a workspace and the core lives on its own ([ModAVDManager#376](https://github.com/ModAVD/ModAVDManager/pull/376)); a new pair is trial-started first and rolled back to the previous pair if it fails ([ModAVDManager#375](https://github.com/ModAVD/ModAVDManager/pull/375));
+  - deriving a new instance's data disk from a cached ART baseline, with APFS clones when possible ([ModAVDManager#378](https://github.com/ModAVD/ModAVDManager/pull/378));
+  - a manual check of Hypervisor.framework that does not need an Android image ([ModAVD#546](https://github.com/ModAVD/ModAVD/pull/546)).
 - There is no Android 17 yet.
 
 ## Side by side {#compare}
@@ -44,7 +50,7 @@ The diagram below switches between platforms. Solid boxes are built or patched b
 | | Windows x64 | Linux x64 | macOS (Apple Silicon) |
 |---|---|---|---|
 | Status | Released | Experimental, no package | No package released |
-| Engine | Built by ModAVD: goldfish, QEMU 11, gfxstream, patched | The official SDK emulator (classic engine, QEMU 2.12), as it comes | Classic engine, built by ModAVD or official |
+| Engine | Built by ModAVD: goldfish, QEMU 11, gfxstream, patched | The official SDK emulator (classic engine, QEMU 2.12), as it comes | Classic engine: the official emulator; a self-built core is in progress |
 | Virtualization | WHPX | KVM | Hypervisor.framework |
 | Window | Separate `fishtank.exe` | The emulator's own | The emulator's own |
 | Guest image | Android 17, Google Play, x86_64 | Same as Windows | Android 15, Google APIs, arm64-v8a |
