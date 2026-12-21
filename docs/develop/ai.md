@@ -7,34 +7,34 @@
 
 ## 按活选模型
 
+以下是 ModAVD 的选型建议（2026 年 12 月）。模型和推理选项以你在 [Claude](https://platform.claude.com/docs/en/models/overview) 或 [Codex](https://learn.chatgpt.com/docs/models) 里能选到的为准。
+
 | 什么活 | Claude | GPT（Codex） |
 |---|---|---|
-| 模拟器本体、执行桥、崩溃根因 | Opus 5.5，推理开高 | GPT-6 Astra，High 或 Extra High |
-| 管理器的普通功能和界面、输入法、CI、脚本 | Sonnet 5.5 | GPT-6.1 Sol，Medium |
-| 整包更新、签名、发版 workflow、权限这类涉及安全的 | Sonnet 5.5 写，Opus 5.5 审，最后由人审 | GPT-6.1 Sol 写，GPT-6 Astra 审，最后由人审 |
-| 跑测试、看日志、盯进度、写文档 | Sonnet 5.5 | GPT-6.1 Terra |
 | 整理日志、批量改格式、核对清单 | Haiku 5.5 | GPT-6 Luna |
-| 合 PR 前的审查 | Opus 5.5，不要和写代码的是同一个会话 | GPT-6 Astra，同样不要和写代码的是同一个会话 |
+| 按步骤跑测试、读日志、盯进度、写文档 | Sonnet 5.5 | GPT-6.1 Terra |
+| 写普通功能、改界面、维护 CI 和脚本 | Sonnet 5.5 | GPT-6.2 Sol |
+| 查崩溃根因、改执行桥、审查高风险改动 | Opus 5.5 | GPT-6.3 Astra |
+| 跨多个模块反复排查，已有证据仍解释不了故障 | Opus 提高推理强度后仍查不清，再试 Fable 5.2 | GPT-6.3 Astra，提高推理强度 |
 
-- 模型名以 2026 年 10 月为准，两家更新都快，换代后按同样的分层选：难的给最强的模型、推理开高；规则清楚的给中档模型；纯搬运给便宜的模型。
-- GPT 这边 GPT-6.1 Sol 接近 Astra、便宜不少，适合长时间的编码；预算紧时，本体和执行桥也可以用 Sol 加 Extra High。
+日常开发从中等推理强度开始。比如游戏启动时闪退，先让 Terra 或 Sonnet 从日志里找出最早的异常。如果还要追到执行桥或图形线程，换用 Astra 或 Opus，带上复现步骤、关键日志和已经排除的原因。
+
+合 PR 前，另开会话让 Opus 或 Astra 审查。整包更新、签名、发版 workflow、权限等涉及安全的改动，可以先用 Sonnet 或 Sol 写，模型审完后**最后由人审**。
 
 ### 按分区
 
-各分区页面末尾的模型建议都收在这里：
-
-| 分区 | 建议的模型 | 推理强度 | 为什么 |
-|---|---|---|---|
-| [模拟器本体](./emulator) | Opus 5.5 或 GPT-6 Astra | 高（GPT 选 High 或 Extra High） | 崩溃根因、WHPX、gfxstream 的同步问题都要在很大的代码库里长时间试错，判断错了代价高；改动最后由人审 |
-| [arm64 执行桥](./bridge) | Opus 5.5 或 GPT-6 Astra | 高 | 原生代码、ABI、动态链接器、改 GOT，错一点游戏就起不来，还牵着红线 |
-| [管理器和命令行](./manager) | 界面、普通功能：Sonnet 5.5 或 GPT-6.1 Sol；开机流程、并发和锁、进程管理、整包更新：Opus 5.5 或 GPT-6 Astra 写或者审 | 普通功能中档；容易出隐蔽问题、涉及安全的用最强档 | 后一类容易出隐蔽问题、涉及安全 |
-| [宿主输入法](./ime) | Sonnet 5.5 或 GPT-6.1 Sol | 中 | 代码量小、规则清楚 |
-| [随包脚本](./package) | Sonnet 5.5 或 GPT-6.1 Sol；换行、编码这类机械检查：Haiku 5.5 或 GPT-6 Luna | 中；机械检查用最便宜档 | — |
-| 发版前回归（[ModAVDE2E](https://github.com/ModAVD/ModAVDE2E)） | Sonnet 5.5 或 GPT-6.1 Sol | 中 | — |
-| [文档和本站](./docs) | Sonnet 5.5 或 GPT-6.1 Terra；批量格式调整：Haiku 5.5 或 GPT-6 Luna | 中；机械改动用最便宜档 | — |
-| [AUTO-MAS 对接](./automas) | 写：Sonnet 5.5 或 GPT-6.1 Sol；子进程、时限、更新期间的互斥：Opus 5.5 或 GPT-6 Astra 审 | 写用中档；审用最强档 | — |
-| [游戏实测](./testing) | 跑和看日志：Sonnet 5.5 或 GPT-6.1 Terra；整理日志、汇总数字：Haiku 5.5 或 GPT-6 Luna | — | — |
-| [适配新游戏](./adapt-game) | 第一、二步和第三步的分类（读 logcat 和模拟器日志）：Sonnet 5.5 或 GPT-6.1 Sol；查转译层、执行桥、图形的根因：Opus 5.5 或 GPT-6 Astra | 分类看日志中档；查根因开高 | — |
+| 分区 | 从哪里开始 | 什么时候换模型或调整推理强度 |
+|---|---|---|
+| [模拟器本体](./emulator) | Opus 或 Astra | 排查 WHPX、gfxstream 同步问题或崩溃时直接用高档，最后由人审 |
+| [arm64 执行桥](./bridge) | Opus 或 Astra | 涉及 ABI、动态链接器或 GOT 改写时直接用高档 |
+| [管理器和命令行](./manager) | 界面和普通功能用 Sonnet 或 Sol | 开机流程、并发锁、进程管理和整包更新交给 Opus 或 Astra 复核 |
+| [宿主输入法](./ime) | Sonnet 或 Sol | 输入规则明确时用中档即可 |
+| [随包脚本](./package) | Sonnet 或 Sol | 只查换行和编码，用 Haiku 或 Luna 即可 |
+| 发版前回归（[ModAVDE2E](https://github.com/ModAVD/ModAVDE2E)） | 跑用例用 Sonnet 或 Terra | 改测试脚本用 Sonnet 或 Sol，追查跨模块失败用 Opus 或 Astra |
+| [文档和本站](./docs) | Sonnet 或 Terra | 批量调整格式用 Haiku 或 Luna 即可 |
+| [AUTO-MAS 对接](./automas) | Sonnet 或 Sol | 子进程、超时和更新互斥交给 Opus 或 Astra 复核 |
+| [游戏实测](./testing) | 跑测试、看日志用 Sonnet 或 Terra | 整理日志、汇总数字用 Haiku 或 Luna 即可 |
+| [适配新游戏](./adapt-game) | 前两步和第三步的日志分类用 Sonnet 或 Sol | 查转译层、执行桥或图形问题的根因用 Opus 或 Astra |
 
 ## 给 AI 的提示
 
