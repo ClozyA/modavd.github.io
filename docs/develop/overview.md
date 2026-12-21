@@ -54,7 +54,7 @@ ModAVD 主仓的[整包发版流程](https://github.com/ModAVD/ModAVD/blob/main/
   - 从自己的 fork 开 PR；
   - 署自己的名字或化名；
   - 外部 PR 的 CI 要维护者批准后才会跑。
-- **用 AI 工具**：可以用。改动要让 AI 自己测过：编译、跑单元测试，能开实例的就开实例看结果，在 PR 里写明测了什么、结果如何。不要把账号、密钥、私人路径交给 AI 工具。给 AI 工具看的规矩在 ModAVD 仓库根目录的 [AGENTS.md](https://github.com/ModAVD/ModAVD/blob/main/AGENTS.md)，Codex、Claude Code 等会自己读。见[用 AI 工具协助](./ai)。
+- **用 AI 工具**：可以用。改动要让 AI 自己测过：编译、跑单元测试，能开实例的就开实例看结果，在 PR 里按任务写明模型名称、版本和实际推理强度，以及测了什么、结果如何。不要把账号、密钥、私人路径交给 AI 工具。给 AI 工具看的规矩在 ModAVD 仓库根目录的 [AGENTS.md](https://github.com/ModAVD/ModAVD/blob/main/AGENTS.md)，Codex、Claude Code 等会自己读。见[用 AI 工具协助](./ai)。
 
 ### 开一台实例要什么
 

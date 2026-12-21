@@ -54,7 +54,7 @@ The [ModAVD package release workflow](https://github.com/ModAVD/ModAVD/blob/main
   - Open PRs from your own fork;
   - sign with your own name or a pseudonym;
   - CI for external PRs only runs after the maintainer approves it.
-- **Using AI tools**: You may. The AI must test the change itself: build, run the unit tests, and if it can start an instance, start one and look at the result. State in the PR what was tested and with what result. Do not give accounts, keys or private paths to AI tools. The rules for AI tools are in [AGENTS.md](https://github.com/ModAVD/ModAVD/blob/main/AGENTS.md) at the root of the ModAVD repository; Codex, Claude Code and others read it on their own. See [Using AI tools](./ai).
+- **Using AI tools**: You may. The AI must test the change itself: build, run the unit tests, and if it can start an instance, start one and look at the result. Report the model, version and actual reasoning effort for each task in the PR, along with what was tested and the results. Do not give accounts, keys or private paths to AI tools. The rules for AI tools are in [AGENTS.md](https://github.com/ModAVD/ModAVD/blob/main/AGENTS.md) at the root of the ModAVD repository; Codex, Claude Code and others read it on their own. See [Using AI tools](./ai).
 
 ### What it takes to run an instance
 
