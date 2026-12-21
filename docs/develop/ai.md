@@ -7,70 +7,103 @@
 
 ## 按活选模型
 
-先看这一步需要 AI 做什么判断，再选模型和推理强度。下表是 ModAVD 的最低要求（2026 年 12 月）。表中的模型是按用途推荐的，项目还没做过跨厂商对比测试。
-
-| 需要的能力 | 最低推理强度 | 在 ModAVD 里做什么 |
-|---|---|---|
-| 按步骤执行 | Low | 按清单跑测试、提取报错、汇总数字、批量改格式 |
-| 日常开发 | Medium | 根据需求写功能、改界面、写测试和文档、判断日志里的异常 |
-| 核心分析与审查 | High | 查崩溃根因、改执行桥或并发逻辑、处理安全相关改动、合并前审查 |
-| 疑难排障 | Extra High（或下表对应档） | 跨模块追查间歇性故障，已有证据互相矛盾，需要设计实验排除多个原因 |
-
-例如游戏启动时闪退，按时间摘出第一条报错用 Low 就够了。要判断它是不是崩溃原因，升到 High。若执行桥和图形线程的日志指向不同原因，还得设计对照实验，就按疑难排障选。
-
-每一步都按实际任务定档。如果同一会话不能中途调档，就按其中要求最高的步骤选。没有对应档位时向上选。各家同名档位的能力有差异，轻量模型开到最高档也未必适合审查核心改动。
-
-### Claude、Codex 和 Google Antigravity
-
-| 任务 | [Claude](https://platform.claude.com/docs/en/build-with-claude/effort) | [Codex](https://learn.chatgpt.com/docs/models) | [Antigravity](https://antigravity.google/docs/models/)（Gemini） |
-|---|---|---|---|
-| 按步骤执行 | Haiku 5.5 · Low | GPT-6.1 Terra · Low，批量整理可用 GPT-6 Luna · High | Helium 或 Hydrogen · Low |
-| 日常开发 | Sonnet 5.5 · Medium | GPT-6.2 Sol · Medium，文档可用 GPT-6.1 Terra · Medium | Helium 或 Hydrogen · Medium |
-| 核心分析与审查 | Opus 5.5 · High | GPT-6.3 Astra · High | Neon 或 Carbon · High |
-| 疑难排障 | Opus 5.5 或 Fable 5.2 · `xhigh` | GPT-6.3 Astra · Extra High | Neon · Extra |
-
-Antigravity 免费账号可以用 Helium 和 Hydrogen。能选 Orchestrator 时，按分工分别设强度。比如让 Neon High 分析开机死锁，让 Helium Low 按清单复现。执行模型要改锁逻辑时，它自己也要达到 High。合并前的独立审查仍要另开会话。
-
-### 国产模型
-
-下表把项目要求换算成各模型可选的档位。比如 Kimi K3.1 Pro 没有 Medium，日常开发直接选 High。K3.1 Pro Highspeed 的 Highspeed 指速度，仍要写清推理强度。
-
-| 模型系列 | 按步骤执行 | 日常开发 | 核心分析与审查 |
-|---|---|---|---|
-| [DeepSeek](https://api-docs.deepseek.com/guides/thinking_mode/) | V4.1 Flash · Low | V4.1 Flash · High | V4 Pro · High |
-| [通义千问](https://help.aliyun.com/zh/model-studio/qwen-api-via-openai-chat-completions/) | Qwen3.8-Flash · Low | Qwen3.8-Flash · Medium | Qwen4-Max · High |
-| [智谱](https://docs.z.ai/api-reference/llm/chat-completion) | GLM-5.3-Flash · Low | GLM-5.4 · High | GLM-5.4 · High |
-| [Kimi](https://platform.kimi.com/docs/guide/kimi-k3-1-pro-quickstart) | K3.1 Pro · Low | K3.1 Pro · High | K3.1 Pro · High |
-| [MiniMax](https://platform.minimax.io/docs/api-reference/text-openai-api) | M3.1-Flash · Low | M3.1-Flash · Medium | M4 · High |
-| [小米 MiMo](https://mimo.mi.com/docs/zh-CN/api/chat/responses-post) | V2.6-Flash · 开启思考 | V2.6-Pro · 开启思考 | 交给能明确选 High 的模型复核 |
-
-- **疑难排障**用 DeepSeek V4 Pro、GLM-5.4 或 Kimi K3.1 Pro 时最低选 `max`，用 Qwen4-Max 或 MiniMax M4 时最低选 `xhigh`。DeepSeek 会把 `xhigh` 映射到 `high`，要显式选 `max`。
-- MiMo V2.6 的 Responses API 只区分开关，非 `none` 的档位效果相同。执行和日常开发至少开启思考。核心审查和疑难排障要用能确认达到相应强度的模型。
+**写代码从 [3 档](#tier-3) 起，基准是 Claude Opus 5.5 · High。** 先在下面找任务，点档次查看对应的模型和最低推理强度。只把轻量模型的强度调到 High，仍然不够做开发。
 
 ### 按分区
 
-| 分区 | 最低要求 |
-|---|---|
-| [模拟器本体](./emulator)、[arm64 执行桥](./bridge) | WHPX、gfxstream 同步、ABI、动态链接器或 GOT 改动从 High 起，模拟器本体改动最后由人审 |
-| [管理器和命令行](./manager)、[宿主输入法](./ime) | 界面和输入规则从 Medium 起，开机流程、并发锁和进程管理从 High 起 |
-| [随包脚本](./package)、[AUTO-MAS 对接](./automas) | 查换行和编码用 Low，改脚本用 Medium，处理子进程超时和更新互斥用 High |
-| [发版前回归](https://github.com/ModAVD/ModAVDE2E)、[游戏实测](./testing) | 执行现有用例用 Low，修改用例用 Medium，查崩溃根因用 High |
-| [文档和本站](./docs) | 批量调格式用 Low，写说明和改站点用 Medium |
-| [适配新游戏](./adapt-game) | 读 logcat 和模拟器日志做初步判断用 Medium，追查转译层、执行桥或图形问题用 High |
+| 分区 | 要做的事 | 最低档次 |
+|---|---|---|
+| [管理器和命令行](./manager)、[宿主输入法](./ime) | 写功能、改界面、修输入问题 | [3 档](#tier-3) |
+| [管理器和命令行](./manager) | 改开机流程、并发锁、进程管理或整包更新 | [4 档](#tier-4) |
+| [模拟器本体](./emulator)、[arm64 执行桥](./bridge) | 改 WHPX、gfxstream 同步、ABI、动态链接器或 GOT | [4 档](#tier-4) |
+| [随包脚本](./package)、[AUTO-MAS 对接](./automas) | 写脚本、改 CI、实现接口 | [3 档](#tier-3) |
+| [AUTO-MAS 对接](./automas) | 处理子进程超时、更新互斥 | [4 档](#tier-4) |
+| [发版前回归](https://github.com/ModAVD/ModAVDE2E)、[游戏实测](./testing) | 按现有用例跑测试、收集日志、汇总数字 | [1 档](#tier-1) |
+| [发版前回归](https://github.com/ModAVD/ModAVDE2E) | 编写或修改自动化用例 | [3 档](#tier-3) |
+| [适配新游戏](./adapt-game) | 读 logcat 和模拟器日志，初步分类 | [2 档](#tier-2) |
+| [适配新游戏](./adapt-game) | 查崩溃、转译层、执行桥或图形问题的根因 | [4 档](#tier-4) |
+| [文档和本站](./docs) | 批量调格式、核对清单 | [1 档](#tier-1) |
+| [文档和本站](./docs) | 撰写、翻译或校对说明 | [2 档](#tier-2) |
+| [文档和本站](./docs) | 改站点代码或构建脚本 | [3 档](#tier-3) |
 
-用 AI 做合并前审查时，**另开会话**，至少用 High。整包更新、签名、发版 workflow、权限等涉及安全的改动，编写和审查都至少用 High，最后由人审。
+- **合并前审查**要另开会话。普通改动至少用 [3 档](#tier-3)，核心路径和安全改动用 [4 档](#tier-4)。
+- **整包更新、签名、发版 workflow、权限**等安全改动，编写和审查都用 [4 档](#tier-4)。安全改动和模拟器本体改动最后由人审。
+- 同一会话做多步，不能中途换模型或调强度时，按要求最高的一步选。比如游戏闪退，摘出第一条报错用 [1 档](#tier-1)，根据日志初步分类用 [2 档](#tier-2)，追查跨线程的崩溃原因用 [4 档](#tier-4)。
+
+## 各档模型和最低推理强度 {#model-tiers}
+
+2026 年 12 月的选型。**模型和推理强度要一起看。** 比如 GPT-6 Luna · High 在这里用于 1 档的批量整理，GPT-6.3 Astra · High 列为 3 档开发候选。没有对应强度时向上选。
+
+3、4 档都以 Opus 5.5 在对应强度下的表现为基准。其他厂商的模型列作候选，项目还没做过跨厂商对比测试。选候选模型时，看它在同类任务上能否独立交出通过测试和审查的改动。拿不准时，直接用基准模型或更强的模型，减少返工。
+
+### 1 档 · 按步骤执行 {#tier-1}
+
+只执行已有步骤、提取信息或按固定规则整理结果。
+
+| 模型 | 最低推理强度 |
+|---|---|
+| Claude Haiku 5.5、GPT-6.1 Terra | Low |
+| GPT-6 Luna（批量整理） | High |
+| Gemini Helium、Gemini Hydrogen | Low |
+| DeepSeek V4.1 Flash、Qwen3.8-Flash、GLM-5.3-Flash、Kimi K3.1 Pro、MiniMax M3.1-Flash | Low |
+| MiMo V2.6-Flash | 开启思考 |
+
+### 2 档 · 日志初筛和文档 {#tier-2}
+
+可以归类异常、拟出排查步骤、整理说明。开始改代码、脚本或自动化用例时，升到 [3 档](#tier-3)。
+
+| 模型 | 最低推理强度 |
+|---|---|
+| Claude Sonnet 5.5、GPT-6.2 Sol | Medium |
+| GPT-6.1 Terra（仅文档） | Medium |
+| Gemini Helium、Gemini Hydrogen | Medium |
+| Qwen3.8-Flash、MiniMax M3.1-Flash | Medium |
+| DeepSeek V4.1 Flash、GLM-5.4、Kimi K3.1 Pro | High |
+| MiMo V2.6-Pro | 开启思考 |
+
+### 3 档 · 日常开发和常规审查 {#tier-3}
+
+普通功能、界面、小修复和测试代码都从这档起。模型要能理解现有实现、独立改完并验证，避免反复返工。
+
+| 定位 | 模型 | 最低推理强度 |
+|---|---|---|
+| 基准 | **Claude Opus 5.5** | **High** |
+| 可选 | Claude Fable 5.2 | High |
+| 候选 | GPT-6.3 Astra | High |
+| 候选 | Gemini Neon、Gemini Carbon | High |
+| 候选 | DeepSeek V4 Pro、Qwen4-Max、GLM-5.4、Kimi K3.1 Pro、MiniMax M4 | High |
+
+### 4 档 · 核心开发、安全审查和疑难排障 {#tier-4}
+
+改动可能影响所有实例、数据或权限，或者多个模块的证据互相矛盾、需要设计对照实验时，用这档。
+
+| 定位 | 模型 | 最低推理强度 |
+|---|---|---|
+| 基准 | **Claude Opus 5.5** | **Extra High**（`xhigh`） |
+| 可选 | Claude Fable 5.2 | Extra High（`xhigh`） |
+| 候选 | GPT-6.3 Astra | Extra High（`xhigh`） |
+| 候选 | Gemini Neon | Extra |
+| 候选 | Qwen4-Max、MiniMax M4 | `xhigh` |
+| 候选 | DeepSeek V4 Pro、GLM-5.4、Kimi K3.1 Pro | `max` |
+
+### 不同工具怎么选 {#model-settings}
+
+- [Claude](https://platform.claude.com/docs/en/build-with-claude/effort) 和 [Codex](https://learn.chatgpt.com/docs/models) 都要核对当前选中的模型和强度。模型换了，重新核对档位。
+- [Google Antigravity](https://antigravity.google/docs/models/) 免费账号可以用 Helium 和 Hydrogen。用 Orchestrator 时，规划和执行分别定档。例如 Neon · Extra 分析死锁，Helium · Low 只负责按步骤复现。改锁逻辑的执行模型本身也得满足 4 档。
+- [DeepSeek](https://api-docs.deepseek.com/guides/thinking_mode/) 会把 `xhigh` 映射到 `high`，4 档要显式选 `max`。[智谱 GLM](https://docs.z.ai/api-reference/llm/chat-completion) 和 [Kimi](https://platform.kimi.com/docs/guide/kimi-k3-1-pro-quickstart) 表中型号没有 Medium，2 档从 High 起。Highspeed 表示速度，PR 里还要写推理强度。
+- [通义千问](https://help.aliyun.com/zh/model-studio/qwen-api-via-openai-chat-completions/)和 [MiniMax](https://platform.minimax.io/docs/api-reference/text-openai-api) 以具体型号支持的强度为准。[小米 MiMo](https://mimo.mi.com/docs/zh-CN/api/chat/responses-post) V2.6 的 Responses API 只区分思考开关，非 `none` 的档位效果相同，限用于 1、2 档。
 
 ## PR 里怎么写 {#ai-pr}
 
-只要用了 AI，就在 PR 正文按任务写出**模型全名和版本、实际推理强度**。换过模型或强度就分行写，规划、执行和审查分别列出。只写工具名（如 Codex、Antigravity）或套餐名，别人看不出用了哪个模型。
+档次用来选模型。PR 里不能只写「3 档」，要按任务写出**模型全名和版本、实际推理强度**。换过模型或强度就分行写，规划、执行和审查分别列出。只写工具名（如 Codex、Antigravity）或套餐名，别人看不出用了哪个模型。
 
 | 任务 | 模型名称和版本 | 实际推理强度 |
 |---|---|---|
-| 实现和单元测试 | GPT-6.2 Sol | Medium |
+| 实现和单元测试 | Claude Opus 5.5 | High |
 | 复现和收集日志 | Gemini Helium | Low |
-| 独立审查 | Claude Opus 5.5 | High |
+| 独立审查 | GPT-6.3 Astra | High |
 
-工具只提供开关就写「思考已开启」或「思考已关闭」。自动选择且查不到实际值，就在对应项写「自动（未显示）」，不要猜。如果无法确认是否达到[最低推理强度](#按活选模型)，用能确认档位的模型复核这一步，把复核记录也写上。
+工具只提供开关就写「思考已开启」或「思考已关闭」。自动选择且查不到实际值，就在对应项写「自动（未显示）」，不要猜。如果无法确认是否达到[模型和强度要求](#model-tiers)，用能确认档位的模型复核这一步，把复核记录也写上。
 
 没用 AI 可以删掉模板里的 AI 段。测试命令和结果仍写在「怎么验证的」里。
 
