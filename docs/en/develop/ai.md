@@ -7,34 +7,34 @@ You can use AI tools to write code and investigate problems. There are only two 
 
 ## Choosing a model by task
 
+These recommendations reflect how we work on ModAVD in December 2026. Check which models and reasoning settings are available in [Claude](https://platform.claude.com/docs/en/models/overview) or [Codex](https://learn.chatgpt.com/docs/models).
+
 | Task | Claude | GPT (Codex) |
 |---|---|---|
-| The emulator itself, the execution bridge, root causes of crashes | Opus 5.5, reasoning set high | GPT-6 Astra, High or Extra High |
-| Ordinary features and UI of the manager, the IME, CI, scripts | Sonnet 5.5 | GPT-6.1 Sol, Medium |
-| Anything security-related, such as package updates, signing, release workflows and permissions | Sonnet 5.5 writes, Opus 5.5 reviews, a person reviews last | GPT-6.1 Sol writes, GPT-6 Astra reviews, a person reviews last |
-| Running tests, reading logs, watching progress, writing docs | Sonnet 5.5 | GPT-6.1 Terra |
-| Tidying logs, bulk reformatting, checking lists | Haiku 5.5 | GPT-6 Luna |
-| Review before merging a PR | Opus 5.5, not the same session that wrote the code | GPT-6 Astra, likewise not the same session that wrote the code |
+| Organize logs, reformat files in bulk, check lists | Haiku 5.5 | GPT-6 Luna |
+| Follow a test plan, read logs, monitor progress, write docs | Sonnet 5.5 | GPT-6.1 Terra |
+| Implement routine features, edit the UI, maintain CI and scripts | Sonnet 5.5 | GPT-6.2 Sol |
+| Trace crashes, change the execution bridge, review high-risk changes | Opus 5.5 | GPT-6.3 Astra |
+| Investigate a failure across modules when repeated checks still leave it unexplained | Try Fable 5.2 if Opus at higher effort falls short | Increase reasoning effort on GPT-6.3 Astra |
 
-- Model names are as of October 2026. Both vendors update quickly; after a new generation, choose by the same tiers: give hard work to the strongest model with reasoning set high; give work with clear rules to a mid-tier model; give pure shuffling to a cheap model.
-- On the GPT side, GPT-6.1 Sol is close to Astra and a good deal cheaper, which suits long coding sessions; when the budget is tight, the emulator itself and the bridge can also use Sol with Extra High.
+Start with medium effort for everyday development. If a game crashes at launch, ask Terra or Sonnet to find the first error in the logs. If the investigation leads to the execution bridge or a graphics thread, give Astra or Opus the reproduction steps, relevant logs and causes you have ruled out.
+
+Before merging a PR, ask Opus or Astra to review it in a fresh session. For security-sensitive changes such as package updates, signing, release workflows and permissions, Sonnet or Sol can draft the code. **A human makes the final review** after the model checks it.
 
 ### By area
 
-The "Suggested models" section at the end of every area page is collected here:
-
-| Area | Suggested models | Reasoning effort | Why |
-|---|---|---|---|
-| [The emulator itself](./emulator) | Opus 5.5 or GPT-6 Astra | High (choose High or Extra High for GPT) | Root causes of crashes, WHPX and gfxstream synchronization problems all take long trial and error in a very large codebase, and a wrong judgment is costly; a human reviews the change in the end |
-| [The arm64 execution bridge](./bridge) | Opus 5.5 or GPT-6 Astra | High | With native code, the ABI, the dynamic linker and GOT rewriting, one mistake means the game will not start, and it also touches the hard rules |
-| [The manager and CLI](./manager) | Interface and ordinary features: Sonnet 5.5 or GPT-6.1 Sol; boot flow, concurrency and locks, process management and package updates: Opus 5.5 or GPT-6 Astra to write or review | Mid-tier for ordinary features; the strongest tier for the parts that easily hide subtle problems and involve security | The second kind easily hides subtle problems and involves security |
-| [The host IME](./ime) | Sonnet 5.5 or GPT-6.1 Sol | Medium | The code is small and the rules are clear |
-| [Bundled scripts](./package) | Sonnet 5.5 or GPT-6.1 Sol; for mechanical checks such as line endings and encoding: Haiku 5.5 or GPT-6 Luna | Medium; the cheapest tier for mechanical checks | — |
-| Pre-release regression ([ModAVDE2E](https://github.com/ModAVD/ModAVDE2E)) | Sonnet 5.5 or GPT-6.1 Sol | Medium | — |
-| [Documentation and this site](./docs) | Sonnet 5.5 or GPT-6.1 Terra; for bulk formatting changes: Haiku 5.5 or GPT-6 Luna | Medium; the cheapest tier for mechanical changes | — |
-| [AUTO-MAS integration](./automas) | Writing: Sonnet 5.5 or GPT-6.1 Sol; for subprocesses, time limits and mutual exclusion during updates: Opus 5.5 or GPT-6 Astra to review | Mid-tier for writing; the strongest tier for review | — |
-| [Testing on real games](./testing) | Running tests and reading logs: Sonnet 5.5 or GPT-6.1 Terra; tidying logs and summing up numbers: Haiku 5.5 or GPT-6 Luna | — | — |
-| [Adapting a new game](./adapt-game) | Steps 1 and 2 and the classification in step 3 (reading logcat and the emulator logs): Sonnet 5.5 or GPT-6.1 Sol; finding the root cause in the translation layer, the bridge or graphics problems: Opus 5.5 or GPT-6 Astra | Mid for sorting logs; high for root causes | — |
+| Area | Where to start | When to switch models or adjust effort |
+|---|---|---|
+| [Emulator](./emulator) | Opus or Astra | Use high effort for WHPX or gfxstream synchronization issues and crashes. Have a human review the change last. |
+| [arm64 execution bridge](./bridge) | Opus or Astra | Use high effort for ABI, dynamic linker or GOT changes. |
+| [Manager and CLI](./manager) | Sonnet or Sol for UI and routine features | Ask Opus or Astra to review startup, locking, process management and package updates. |
+| [Host IME](./ime) | Sonnet or Sol | Medium effort is enough for clear input rules. |
+| [Bundled scripts](./package) | Sonnet or Sol | Use Haiku or Luna to check line endings and encoding. |
+| Pre-release regression ([ModAVDE2E](https://github.com/ModAVD/ModAVDE2E)) | Sonnet or Terra to run tests | Use Sonnet or Sol to edit test scripts and Opus or Astra to trace failures across modules. |
+| [Documentation and this site](./docs) | Sonnet or Terra | Use Haiku or Luna for bulk formatting. |
+| [AUTO-MAS integration](./automas) | Sonnet or Sol | Ask Opus or Astra to review subprocesses, timeouts and mutual exclusion during updates. |
+| [Game testing](./testing) | Sonnet or Terra to run tests and read logs | Use Haiku or Luna to organize logs and total the figures. |
+| [Adapting a new game](./adapt-game) | Sonnet or Sol for steps 1 and 2 and log classification in step 3 | Use Opus or Astra to trace faults in the translation layer, execution bridge or graphics stack. |
 
 ## Prompting the AI
 
