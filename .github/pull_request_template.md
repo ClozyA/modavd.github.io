@@ -16,6 +16,19 @@ The checks you actually ran, the conditions and the results; say plainly what wa
 
 
 
+## AI 使用情况 / AI assistance
+
+<!--
+用过 AI 就必须填。按任务逐行写实际模型和推理强度，规划、执行和审查分开写。只提供开关就写开或关，自动选择且查不到的项写「自动（未显示）」。没用 AI 可删掉本段。
+最低推理强度和示例见 https://modavd.github.io/develop/ai#ai-pr
+Required if you used AI. Use a row per task, including separate rows for planning, execution and review. For a toggle, write on or off. Mark hidden automatic choices as “auto (undisclosed)”. Remove this section if you used no AI.
+Minimum effort and examples are at https://modavd.github.io/en/develop/ai#ai-pr
+-->
+
+| 任务 / Task | 模型名称和版本 / Model and version | 实际推理强度 / Actual reasoning effort |
+|---|---|---|
+|  |  |  |
+
 ## 核对 / Checklist
 
 - [ ] 中文页（`docs/`）和对应的英文页（`docs/en/`）都改了；只会一种语言的在上面说一声 / The Chinese page (`docs/`) and the matching English page (`docs/en/`) are both changed; if you write only one of the languages, say so above
