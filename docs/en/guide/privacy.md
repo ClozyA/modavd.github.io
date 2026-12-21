@@ -41,11 +41,30 @@ The Android system, games, and the Google Play services that come with the Googl
 - **Fetch components** (the button in the manager, or `tools\modavd.exe components fetch`): connects to the network only when you click it or run it. It contacts the download source you chose (automatic: googledownloads.cn, mirrors.cloud.tencent.com and dl.google.com in turn), to download the license agreement list, adb and the system image. The requests carry only ordinary download information (the user agent is `ModAVDManager/<version>`) and no identifier. The process is logged in `logs\fetch-components.log` in the folder. The download source you chose is stored only on your computer.
 - **Export logs** (**Problem reports** in the manager, or `tools\modavd.exe collect-info`): only reads files and packs them on this machine. It does not connect to the network and does not upload anything. It reads the emulator and AUTO-MAS logs and the crash dumps, and takes a screenshot of a running instance. It does not touch the instances' disk images, or the `config` and `data` folders where AUTO-MAS stores account passwords. Whether to send the zip is up to you. Do not upload crash dumps publicly; if you want to send them, send them by email, see [Report a problem](./feedback).
 - **Copy configuration info** (same place, or `tools\modavd.exe report-config`): only gathers the computer configuration and the games installed in the instances on this machine, copies it to the clipboard and shows it. It does not connect to the network. Read it before you post it.
-- **The manager `ModAVD.exe`**: starts a local server that listens only on 127.0.0.1. The pages are embedded in the program. The only things that connect to the network are **Fetch components** above and the update you start yourself.
+- **The manager `ModAVD.exe`**: starts a local server that listens only on 127.0.0.1. The pages are embedded in the program. The only things that connect to the network are **Fetch components** above, the update you start yourself, and the [usage count](#usage-count) below.
 - **The host IME**: requests no permissions, stores no data, and does not log the text typed.
 
-## This project collects no data
+## Usage count {#usage-count}
 
-ModAVD has no server and no statistics of any kind. All we can see is what you post yourself in Issues and the problem reports you send to the feedback email.
+Versions with a **Usage count** switch under **Settings → General** in the manager report the items below after an instance starts. It is on by default. Earlier versions report nothing.
+
+| What is reported | Possible values | What it is for |
+|---|---|---|
+| ModAVD version | for example `0.55.2` | Telling which version the rest is about |
+| Android version | 14 / 17 | Deciding when to stop supporting Android 14 |
+| Whether the data disk is encrypted | yes / no | Deciding when to remove data disk encryption |
+| System and architecture | Windows 10 / Windows 11 / macOS / Linux, x64 / arm64 | Deciding how far to support each platform |
+| GPU maker | NVIDIA / AMD / Intel / Qualcomm / Apple / other / unknown | Deciding whose GPU problems to fix first |
+| Start result | success, or a fixed error code (such as `insufficient_memory`) | Seeing which start failures are most common |
+
+- **Not reported**: user name, computer name, installation ID, instance names, paths, which games are installed, GPU and processor models, error messages, logs, screenshots and crash dumps.
+- **How often**: the same combination of Android version, encryption and start result is reported at most once a month for each system user. Whether it was reported is remembered only on your computer. A report that cannot be sent is dropped, is not retried and does not affect the start.
+- **Who receives it**: [Sentry](https://sentry.io/privacy/), on servers in the United States, kept for 90 days and visible only to the ModAVD maintainers. Like any website, Sentry sees your IP address while receiving the report, but the record we get stores neither the IP address nor a location derived from it.
+- **How to turn it off**: **Settings → General → Usage count** in the manager. Starts from the command line or AUTO-MAS then report nothing either. If you only use the command line, write `{"enabled":false}` to `%LOCALAPPDATA%\ModAVD\boot-count.json`.
+- **What was already reported**: the records contain nothing that identifies you, so we cannot find and delete one person's records. They are deleted automatically when they expire.
+
+## What else we can see
+
+Besides the usage count above, all we can see is what you post yourself in Issues and the problem reports you send to the feedback email.
 
 This site is a set of static pages on GitHub Pages. It has no analytics scripts and loads no fonts from other sites. GitHub keeps its own access logs; see GitHub's privacy statement.
