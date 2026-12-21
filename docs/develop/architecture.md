@@ -148,4 +148,4 @@ Android 17 实例用的是 Google Play 版的系统镜像，镜像文件不改�
 
 - 不在包里、在用户机器上按需下载的：adb 和 Android 17 的系统镜像（「补全组件」，放进 `sdk\platform-tools`、`sdk\system-images`）。Android 14 的镜像和商店文件不再提供下载，已经下好的照常能用。
 - 源码另发一个 `ModAVD-<版本>-sources.zip`。
-- **版本**：截图库、输入法、KernelSU 模块、桌面、执行桥各自编号、各自发 Release；管理器的版本号和整包相同。整包发版时取各组件已经发布的包来组装，`modavd-manifest.json` 的 `components` 记下每个组件来自哪个仓库、哪个版本，以及文件的哈希。发版流程见 ModAVD 仓库的 `RELEASING.md`。
+- **版本**：截图库、输入法、KernelSU 模块、桌面、执行桥各自编号、各自发 Release；独立管理器也有自己的版本。主页离线读取当前根目录的整包号（确认不了就不显示），CLI 的 `modavd version --json` 报运行中的管理器版本。管理器单独出新版不会触发整包更新。整包发版时取各组件已经发布的包来组装，`modavd-manifest.json` 的 `components` 记下每个组件来自哪个仓库、哪个版本，以及文件的哈希。发版流程见 ModAVD 仓库的 `RELEASING.md`。

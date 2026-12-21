@@ -23,18 +23,18 @@ ModAVD 是 AOSP Android Emulator 加一批补丁，WHPX 加速，gfxstream 渲�
 
 | 组件 | 源码和构建说明 | 发布附件 |
 |---|---|---|
-| 管理器和命令行 | [ModAVDManager](https://github.com/ModAVD/ModAVDManager) | [Releases](https://github.com/ModAVD/ModAVDManager/releases)，与整包同版 |
+| 管理器和命令行 | [ModAVDManager](https://github.com/ModAVD/ModAVDManager) | [Releases](https://github.com/ModAVD/ModAVDManager/releases)，管理器独立编号 |
 | 截图库及兼容外壳 | [ModAVDExtras](https://github.com/ModAVD/ModAVDExtras) | [Releases](https://github.com/ModAVD/ModAVDExtras/releases) |
 | 宿主输入法 | [ModAVDHostIME](https://github.com/ModAVD/ModAVDHostIME) | [Releases](https://github.com/ModAVD/ModAVDHostIME/releases) |
 | ModAVD 的 KernelSU 模块 | [ModAVDKernelSU](https://github.com/ModAVD/ModAVDKernelSU) | [Releases](https://github.com/ModAVD/ModAVDKernelSU/releases) |
 | 应用列表桌面 | [ModAVDLauncher](https://github.com/ModAVD/ModAVDLauncher) | [Releases](https://github.com/ModAVD/ModAVDLauncher/releases) |
 | 执行桥和启动预读 | [ModAVDBridge](https://github.com/ModAVD/ModAVDBridge) | [Releases](https://github.com/ModAVD/ModAVDBridge/releases) |
 
-本地构建和测试看各组件仓库的 README。维护者在组件仓库的 `main` 启动发版流程，由 CI 编译并发布不可变的 GitHub Release。输入法和桌面的正式 APK 由发版 CI 签名。整包只组装已发布的附件，不再重编这些组件；管理器必须先发与整包同号的版本。
+本地构建和测试看各组件仓库的 README。维护者在组件仓库已合入 `main` 的提交上打正式版本 tag，由 CI 编译并发布不可变的 GitHub Release。输入法和桌面的正式 APK 由发版 CI 签名。整包只组装已发布的附件，不重编组件。独立管理器使用自己的正式 tag：Windows x64 必发，macOS ARM64 与 Linux x64 以当次发布页实际列出的附件为准。旧版管理器（到 0.55.0）仍是与整包同号的历史发布。
 
 第三方镜像不等于 ModAVD 自编产物：[ModAVDInstallerX](https://github.com/ModAVD/ModAVDInstallerX/releases) 沿用上游标签，[ModAVDKernelSU](https://github.com/ModAVD/ModAVDKernelSU/releases) 用 `upstream-v` 标签镜像上游 KernelSU 的原样文件。
 
-ModAVD 主仓的[整包发版流程](https://github.com/ModAVD/ModAVD/blob/main/RELEASING.md)在每轮发版开始时选定各组件最新符合条件的 Release；要暂缓某个组件，可在组件配置中为它指定标签。发版链记录实际选用的版本，续跑和组包复用同一次选版结果，发版提交把记录写入 `release/<版本>.components.json`。组件有变动时，公告末尾的「组件更新」列出变动组件的旧版本、新版本和更新内容。
+ModAVD 主仓的[整包发版流程](https://github.com/ModAVD/ModAVD/blob/main/RELEASING.md)在每轮发版开始时选定各组件最新符合条件的 Release；要暂缓某个组件，可在组件配置中为它指定标签。发版链记录实际选用的版本，续跑和组包复用同一次选版结果，记录随 Release 发布；走发版 PR 时也在 `release/<版本>.components.json`。组件有变动时，公告末尾的「组件更新」列出变动组件的旧版本、新版本和更新内容。
 
 ## 所有分区都适用的要求
 
