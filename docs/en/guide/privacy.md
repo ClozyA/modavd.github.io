@@ -46,7 +46,7 @@ The Android system, games, and the Google Play services that come with the Googl
 
 ## Usage count {#usage-count}
 
-Versions with a **Usage count** switch under **Settings → General** in the manager report the items below after an instance starts. It is on by default. Earlier versions report nothing.
+Versions with a **Usage count** switch under **Settings → General** in the manager report the items below when a start attempt ends, whether it succeeds or fails, failed pre-launch checks included. It is on by default. Earlier versions report nothing.
 
 | What is reported | Possible values | What it is for |
 |---|---|---|
